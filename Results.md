@@ -18,22 +18,24 @@ Ajuste MLE direto (A, κ, η_eff, η_plasma), sem crossmatch angular nem redshif
 
 Mesmo tipo de hipótese, mas exercitando o pipeline completo: crossmatch angular + redshift entre catálogo de "neutrinos" e catálogo de "plasma/FRB" sintéticos, bootstrap não paramétrico, calibração nula empírica (parametric bootstrap sob H0) e consistência por subgrupo de energia/hemisfério. Gerado por `scripts/generate_synthetic.py` com $\kappa_{\mathrm{true}}=0.06$; 400 fontes sobreviveram ao crossmatch (de 400 geradas).
 
+> **Motor de ajuste:** `scipy.optimize` foi substituído por `iminuit` (MIGRAD+MINOS) — ver [[Pipeline]]. O IC 95% abaixo vem de MINOS (busca iterativa da raiz da verossimilhança), não de um grid fixo; isso **resolveu uma subcobertura real** encontrada no estudo de injeção (seção 2.2), rastreada na [issue #19](https://github.com/tiago500x-ctrl/kappa-test/issues/19) (resolvida).
+
 | Quantidade | Valor |
 |---|---:|
 | Fontes (pós-crossmatch) | 400 |
 | $\kappa_{\mathrm{true}}$ | 0.0600 |
-| $\widehat{\kappa}$ | 0.0761 |
+| $\widehat{\kappa}$ | 0.0763 |
 | TS | 73.52 |
 | significância assintótica (Wilks/Chernoff) | 8.57 σ |
-| valor-p empírico (calibração nula, 1000 pseudo-exp.) | < 0.001 (0/1000 réplicas sob H0 alcançaram TS≥73.52) |
-| IC 95% perfilado (assintótico) | [0.050, 0.117] |
+| valor-p empírico (calibração nula, 10.000 pseudo-exp.) | < 1e-4 (0/10.000 réplicas sob H0 alcançaram TS≥73.52) |
+| IC 95% perfilado (MINOS, assimétrico) | [0.049, 0.132] |
 | IC 95% bootstrap (percentil, 500 réplicas) | [0.058, 0.099] |
 
 ### Perfil de verossimilhança
 
 ![Perfil de verossimilhança para κ, mostrando o mínimo em κ̂=0.076, o limiar de 95% (Δ=3.84) e o valor verdadeiro injetado](profile_likelihood.png)
 
-*Δ(-2 ln L) em função de κ. A linha tracejada cinza marca o limiar assintótico de 95% (χ²₁); a curva cruza esse limiar perto de κ=0.05 e κ=0.117, definindo o IC perfilado.*
+*Δ(-2 ln L) em função de κ. A linha tracejada cinza marca o limiar assintótico de 95% (χ²₁); o IC reportado na tabela vem do MINOS (mais preciso que a leitura visual deste gráfico, que usa um grid de 61 pontos só para fins de visualização).*
 
 ### Estabilidade do estimador (bootstrap)
 
@@ -45,7 +47,7 @@ Mesmo tipo de hipótese, mas exercitando o pipeline completo: crossmatch angular
 
 ![Histograma da distribuição de TS sob H0 em 1000 pseudo-experimentos, com o TS observado marcado bem à direita da distribuição](null_calibration.png)
 
-*Pseudo-dados gerados por Poisson a partir do melhor ajuste **sob H0** (κ=0) — não do ajuste livre, que enviesaria a calibração (ver correção aplicada em `inference.py::expected_under_null`). Nenhuma das 1000 réplicas nulas chega perto do TS observado (73.5); a maior parte da massa fica abaixo de TS≈5, como esperado pela mistura de Chernoff ½χ²₀+½χ²₁.*
+*Pseudo-dados gerados por Poisson a partir do melhor ajuste **sob H0** (κ=0) — não do ajuste livre, que enviesaria a calibração (ver correção aplicada em `inference.py::expected_under_null`). Nenhuma das réplicas nulas chega perto do TS observado (73.5); a maior parte da massa fica abaixo de TS≈5, como esperado pela mistura de Chernoff ½χ²₀+½χ²₁. Gráfico ilustrativo com 1000 réplicas; a versão oficial (seção 2.1) usa 10.000.*
 
 ### Consistência entre subgrupos
 
@@ -55,7 +57,7 @@ Mesmo tipo de hipótese, mas exercitando o pipeline completo: crossmatch angular
 
 ## 2.1 Calibração nula de alta resolução (10.000 pseudo-experimentos)
 
-Repetição da calibração nula com `null_simulations: 10000` (era 1000), para resolução empírica de p-value ~1/10001 ≈ 1e-4. Resultado: **0 em 10.000** réplicas sob H0 alcançaram TS≥73.52 → `p_empirical_null < 1e-4`, consistente com o p-value assintótico (4.98e-18, abaixo da resolução empírica possível com qualquer número razoável de simulações).
+Repetição da calibração nula com `null_simulations: 10000` (era 1000), para resolução empírica de p-value ~1/10001 ≈ 1e-4 — já refletido na tabela da seção 2. Resultado: **0 em 10.000** réplicas sob H0 alcançaram TS≥73.52 → `p_empirical_null < 1e-4`, consistente com o p-value assintótico (4.98e-18, abaixo da resolução empírica possível com qualquer número razoável de simulações).
 
 ## 2.2 Estudo de injeção: viés, cobertura e poder estatístico
 
@@ -65,9 +67,9 @@ Para κ_true = 0.00, 0.01, ..., 0.10 (passo 0.01), 200 réplicas independentes c
 
 *Viés desprezível (<0.0016 em módulo) em toda a faixa testada — o estimador não é sistematicamente enviesado para cima nem para baixo.*
 
-![Gráfico de cobertura empírica do IC 95% vs κ verdadeiro, mostrando quedas para 0.59, 0.73 e 0.69 em κ=0.01, 0.02 e 0.03](injection_coverage.png)
+![Gráfico de cobertura empírica do IC 95% vs κ verdadeiro, toda a faixa dentro do esperado após a troca para iminuit/MINOS](injection_coverage.png)
 
-*Achado importante: a cobertura do IC 95% perfilado (threshold de Wilks, Δ=3.84) **cai para ~60-73%** justamente na região intermediária κ∈[0.01,0.03] — nem na fronteira exata (κ=0, onde a mistura de Chernoff já é tratada corretamente, cobertura 95.5%) nem longe dela (κ≥0.04, cobertura 94.5-100%). Documentado em [issue #19](https://github.com/tiago500x-ctrl/kappa-test/issues/19) — provável necessidade de intervalos à la Feldman-Cousins ou calibração do threshold por Monte Carlo nessa região.*
+*Resultado **após corrigir** o achado original: com o grid manual de 121 pontos (scipy), a cobertura caía para ~60-73% em κ∈[0.01,0.03] — não era falha da aproximação de Wilks, era **resolução grosseira do grid** (passo ~0.0167, comparável aos próprios valores de κ testados). Trocando para `iminuit` (MIGRAD+MINOS, busca iterativa da raiz da verossimilhança em vez de grid fixo), a cobertura ficou em 94.5-100% em toda a faixa testada — ver [issue #19](https://github.com/tiago500x-ctrl/kappa-test/issues/19) (resolvida) para o diagnóstico completo.*
 
 ![Curva de poder estatístico P(detectar) vs κ verdadeiro, para limiares de 3σ e 5σ](injection_power.png)
 
