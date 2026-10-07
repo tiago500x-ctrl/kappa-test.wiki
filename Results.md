@@ -53,6 +53,26 @@ Mesmo tipo de hipótese, mas exercitando o pipeline completo: crossmatch angular
 
 *κ̂ por faixa de energia (10–100, 100–1000, >1000 TeV) e por hemisfério (norte/sul). Todos os subgrupos são compatíveis entre si e com o κ̂ da amostra completa (linha vermelha) dentro do IC — não há indício de que o "sinal" venha de um subconjunto específico, o que seria sinal de artefato/seleção.*
 
+## 2.1 Calibração nula de alta resolução (10.000 pseudo-experimentos)
+
+Repetição da calibração nula com `null_simulations: 10000` (era 1000), para resolução empírica de p-value ~1/10001 ≈ 1e-4. Resultado: **0 em 10.000** réplicas sob H0 alcançaram TS≥73.52 → `p_empirical_null < 1e-4`, consistente com o p-value assintótico (4.98e-18, abaixo da resolução empírica possível com qualquer número razoável de simulações).
+
+## 2.2 Estudo de injeção: viés, cobertura e poder estatístico
+
+Para κ_true = 0.00, 0.01, ..., 0.10 (passo 0.01), 200 réplicas independentes cada (mesmo desenho de 400 fontes, só a contagem Poisson muda) — `real_data_pipeline/scripts/injection_study.py`, resultados completos em `results/injection/`.
+
+![Gráfico de recuperação: κ̂ médio vs κ verdadeiro, com barra de erro (desvio padrão), próximo da diagonal y=x em toda a faixa](injection_recovery.png)
+
+*Viés desprezível (<0.0016 em módulo) em toda a faixa testada — o estimador não é sistematicamente enviesado para cima nem para baixo.*
+
+![Gráfico de cobertura empírica do IC 95% vs κ verdadeiro, mostrando quedas para 0.59, 0.73 e 0.69 em κ=0.01, 0.02 e 0.03](injection_coverage.png)
+
+*Achado importante: a cobertura do IC 95% perfilado (threshold de Wilks, Δ=3.84) **cai para ~60-73%** justamente na região intermediária κ∈[0.01,0.03] — nem na fronteira exata (κ=0, onde a mistura de Chernoff já é tratada corretamente, cobertura 95.5%) nem longe dela (κ≥0.04, cobertura 94.5-100%). Documentado em [issue #19](https://github.com/tiago500x-ctrl/kappa-test/issues/19) — provável necessidade de intervalos à la Feldman-Cousins ou calibração do threshold por Monte Carlo nessa região.*
+
+![Curva de poder estatístico P(detectar) vs κ verdadeiro, para limiares de 3σ e 5σ](injection_power.png)
+
+*Com 400 fontes e esta configuração de ruído/fundo: **50% de poder para descoberta (5σ) em κ≈0.039**, 90% de poder em κ≈0.053. Para evidência (3σ), 50% de poder já em κ≈0.023. Isso define a sensibilidade mínima desta configuração — um κ verdadeiro abaixo de ~0.02 provavelmente não seria detectado mesmo que existisse.*
+
 ## 3. Dados reais
 
 Ainda não analisados neste repositório — ver [[Real-Data-Analysis|Análise com dados reais]] e o [milestone da Fase 2](https://github.com/tiago500x-ctrl/kappa-test/milestone/1).
