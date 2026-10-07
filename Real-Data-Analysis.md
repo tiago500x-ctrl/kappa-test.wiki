@@ -30,6 +30,19 @@ Primeira vez que dados reais de neutrino e de plasma aparecem juntos na mesma ta
 
 *Correlação de Spearman entre Cp proxy e energia: **0.017** (praticamente nula); com FAR: -0.006; com separação angular: 0.12. Nenhuma estrutura aparente — resultado esperado e consistente com a análise acima (cruzamento dominado por acaso, não por física).*
 
+## Template PISA (binning multidimensional, dados reais, sem reweighting)
+
+Diferente do Pipeline/Stages completo do PISA (fluxo, oscilação, área efetiva — **rejeitado** para este projeto, ver [issue #17](https://github.com/tiago500x-ctrl/kappa-test/issues/17): exige MC verdade e tabelas oficiais do IceCube que não temos), usamos só a infraestrutura de **binning/container** do PISA (`MultiDimBinning`, `Map`, `MapSet`) para organizar os 348 eventos reais em um histograma 5D: energia × signalness × FAR × declinação × Cp proxy. É puro dado observado — nenhum reweighting, nenhuma física inventada.
+
+![Três projeções 2D do histograma 5D: energia x declinação, FAR x signalness, energia x Cp proxy](pisa_template_projections.png)
+
+*345 dos 348 eventos caem dentro dos limites padrão de binning (3 eventos de energia muito alta, >10 PeV, ficam fora da borda superior default — não é perda de dados, só os limites do binning usado). Nenhuma estrutura nova aparece além do que já vimos: a maior parte dos eventos se concentra em energia 100-300 TeV e declinação perto de 0°, como no histograma de energia da seção anterior.*
+
+**Como abrir:**
+- `real_data_pipeline/results/pisa_template.csv` — só os bins não-vazios (225 linhas), abre em qualquer leitor de CSV/Excel/pandas, sem precisar do PISA instalado.
+- `real_data_pipeline/results/pisa_template.json` — formato nativo do PISA (denso, todos os ~500 mil bins incluindo zeros, por isso ~12MB). Requer PISA instalado: `from pisa.core.map import MapSet; ms = MapSet.from_json("pisa_template.json")`.
+- Script gerador: `real_data_pipeline/scripts/build_pisa_template.py` (usa `scripts/icecat_binning_compact.py`, reaproveitável para outros binnings/catálogos).
+
 **Conclusão desta etapa:** a tabela exploratória está pronta (`real_data_pipeline/results/exploratory_icecat1_chimefrb.csv`), mas **não há ainda evidência de que o cruzamento atual isole pares fisicamente relevantes** — faltam cortes de redshift/distância (issue [#21](https://github.com/tiago500x-ctrl/kappa-test/issues/21)) antes de fazer qualquer sentido avançar para uma likelihood por evento (issue [#23](https://github.com/tiago500x-ctrl/kappa-test/issues/23)).
 
 ## Plano
