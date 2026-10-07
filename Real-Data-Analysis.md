@@ -30,6 +30,14 @@ Primeira vez que dados reais de neutrino e de plasma aparecem juntos na mesma ta
 
 *Correlação de Spearman entre Cp proxy e energia: **0.017** (praticamente nula); com FAR: -0.006; com separação angular: 0.12. Nenhuma estrutura aparente — resultado esperado e consistente com a análise acima (cruzamento dominado por acaso, não por física).*
 
+## Efeito do plasma nos dados reais (sem curva ajustada)
+
+Equivalente ao gráfico "efeito do plasma" da [[Synthetic-Validation|validação sintética]], mas com os **348 eventos reais** do ICECAT-1 × CHIME/FRB — e **sem nenhuma curva de κ ajustada**, porque o Cp proxy atual não isola associação física (ver seção acima). É só o SIGNAL médio (probabilidade de origem astrofísica) por bin de Cp proxy, comparado à média geral.
+
+![SIGNAL médio por bin de Cp proxy, pontos espalhados em torno da média geral sem tendência visível](real_plasma_effect.png)
+
+*Nenhuma tendência visível — os pontos oscilam em torno da média geral (0.449) dentro das barras de erro, sem padrão de queda com Cp crescente (o que seria esperado se houvesse atenuação real). Contraste direto com o gráfico sintético de `mle_full_analysis.py`, onde κ foi injetado artificialmente e a curva de atenuação é visível por construção — aqui não há nada injetado, e nada aparece.*
+
 ## Template PISA (binning multidimensional, dados reais, sem reweighting)
 
 Diferente do Pipeline/Stages completo do PISA (fluxo, oscilação, área efetiva — **rejeitado** para este projeto, ver [issue #17](https://github.com/tiago500x-ctrl/kappa-test/issues/17): exige MC verdade e tabelas oficiais do IceCube que não temos), usamos só a infraestrutura de **binning/container** do PISA (`MultiDimBinning`, `Map`, `MapSet`) para organizar os 348 eventos reais em um histograma 5D: energia × signalness × FAR × declinação × Cp proxy. É puro dado observado — nenhum reweighting, nenhuma física inventada.
