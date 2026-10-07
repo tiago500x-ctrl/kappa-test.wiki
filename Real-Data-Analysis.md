@@ -18,6 +18,20 @@
 
 *Cada evento tem uma probabilidade individual de origem astrofísica (`SIGNAL`) já calculada pela colaboração IceCube, decrescente com FAR (taxa de fundo esperada) como esperado — eventos mais "limpos" (FAR baixo) tendem a SIGNAL mais alto.*
 
+## Milestone 3: primeiro cruzamento neutrino real x plasma real (2026-10-07)
+
+Primeira vez que dados reais de neutrino e de plasma aparecem juntos na mesma tabela: os 348 eventos do ICECAT-1 cruzados (nearest-neighbor angular) com os 600 bursts do [CHIME/FRB Catalog 1](https://doi.org/10.26093/cds/vizier.22570059) (Amiri et al. 2021, ApJS). `Cp` aqui é um **proxy exploratório**: excesso de DM (DM total − média de DM galáctica via NE2001/YMW16) do FRB mais próximo angularmente. **Nenhum ajuste de κ foi feito.**
+
+![Histograma da separação angular entre cada evento IceCube e o FRB mais próximo, mediana 5.1 graus](exploratory_separation.png)
+
+*Mediana de separação: **5.1°**. Com 600 FRBs espalhados pelos ~41253 deg² do céu, a separação esperada por puro acaso (sem associação física nenhuma) já seria de ordem `sqrt(41253/600/π) ≈ 4.7°` — **essencialmente o que observamos**. Ou seja: o cruzamento por vizinho mais próximo, do jeito que está, não isola pares fisicamente associados, é dominado por coincidência geométrica.*
+
+![Dispersão da energia do evento IceCube vs. Cp proxy, colorida por separação angular](exploratory_energy_vs_cp.png)
+
+*Correlação de Spearman entre Cp proxy e energia: **0.017** (praticamente nula); com FAR: -0.006; com separação angular: 0.12. Nenhuma estrutura aparente — resultado esperado e consistente com a análise acima (cruzamento dominado por acaso, não por física).*
+
+**Conclusão desta etapa:** a tabela exploratória está pronta (`real_data_pipeline/results/exploratory_icecat1_chimefrb.csv`), mas **não há ainda evidência de que o cruzamento atual isole pares fisicamente relevantes** — faltam cortes de redshift/distância (issue [#21](https://github.com/tiago500x-ctrl/kappa-test/issues/21)) antes de fazer qualquer sentido avançar para uma likelihood por evento (issue [#23](https://github.com/tiago500x-ctrl/kappa-test/issues/23)).
+
 ## Plano
 
 1. Selecionar uma liberação pública documentada do IceCube.
