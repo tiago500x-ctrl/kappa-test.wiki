@@ -12,13 +12,23 @@ Cada item aberto tem uma issue correspondente — veja a [lista completa de issu
 
 ## Fase 2 — Dados públicos
 
-> Progresso parcial em 2026-10-07: [ICECAT-1](https://doi.org/10.7910/DVN/SCRUCD) (348 eventos reais de alerta, CC0) coletado e documentado — ver [[Real-Data-Analysis]]. Não fecha as issues abaixo: é uma amostra de eventos individuais, não um catálogo de contagens por fonte fixa utilizável direto no `fit_model`; e o lado do plasma/FRB continua em 0%.
+> Atualizado em 2026-10-07: ver **Milestone 3 — Event-Based Real Analysis** abaixo, que concentra o trabalho de dados reais mais recente. [ICECAT-1](https://doi.org/10.7910/DVN/SCRUCD) (348 eventos reais) e [CHIME/FRB Catalog 1](https://doi.org/10.26093/cds/vizier.22570059) (600 bursts reais) já importados e cruzados — ver [[Real-Data-Analysis]].
 
-- [ ] [selecionar release do IceCube](https://github.com/tiago500x-ctrl/kappa-test/issues/1) — parcial, ver nota acima;
-- [ ] [registrar proveniência e licença](https://github.com/tiago500x-ctrl/kappa-test/issues/2) — parcial (IceCube feito, plasma pendente);
-- [ ] [importar catálogo FRB](https://github.com/tiago500x-ctrl/kappa-test/issues/3);
-- [ ] [corrigir DM galáctica e do halo](https://github.com/tiago500x-ctrl/kappa-test/issues/4);
-- [ ] [construir tabela cruzada reproduzível](https://github.com/tiago500x-ctrl/kappa-test/issues/5).
+- [ ] [selecionar release do IceCube](https://github.com/tiago500x-ctrl/kappa-test/issues/1) — parcial: ICECAT-1 é eventos individuais, não contagens por fonte fixa; falta um release tipo point-source search binado para o `fit_model` como está;
+- [ ] [registrar proveniência e licença](https://github.com/tiago500x-ctrl/kappa-test/issues/2) — **feito para IceCube e FRB** (DATA_PROVENANCE.md completo), mantida aberta só por formalidade de revisão final;
+- [x] ~~importar catálogo FRB~~ — feito, ver Milestone 3 (issue #20, fechada);
+- [ ] [corrigir DM galáctica e do halo](https://github.com/tiago500x-ctrl/kappa-test/issues/4) — parcial: galáctica (disco) corrigida via NE2001/YMW16; halo ainda misturado no "excesso";
+- [x] ~~construir tabela cruzada reproduzível~~ — feito, `scripts/build_exploratory_crossmatch.py` (issue #5, fechada).
+
+### Milestone 3 — Event-Based Real Analysis
+
+Importar ICECAT-1 + FRBs reais, construir Cp observacional, tabela exploratória (sem ajustar κ). Ver [milestone completo](https://github.com/tiago500x-ctrl/kappa-test/milestone/5) e [[Real-Data-Analysis]].
+
+- [x] importar ICECAT-1 (348 eventos reais) — issue #1 nota acima;
+- [x] [importar catálogo real de FRBs](https://github.com/tiago500x-ctrl/kappa-test/issues/20) — CHIME/FRB Catalog 1;
+- [ ] [construir (ra,dec,z) → Cp observacional](https://github.com/tiago500x-ctrl/kappa-test/issues/21) — só nearest-neighbor por enquanto, **achado:** separação mediana (5.1°) consistente com coincidência geométrica pura, não associação física;
+- [x] [tabela exploratória Evento/Energia/FAR/Cp](https://github.com/tiago500x-ctrl/kappa-test/issues/22) — correlações essencialmente nulas;
+- [ ] [likelihood por evento](https://github.com/tiago500x-ctrl/kappa-test/issues/23) — pausada até #21 melhorar (não ajustar ruído).
 
 ## Fase 3 — Estatística
 
